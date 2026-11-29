@@ -250,7 +250,7 @@ function renderGallery(data){
     const isVid = it.type === "video" || it.type === "youtube" || it.type === "facebook";
     const media = it.type === "slider"
       ? '<div class="g-split"><img src="' + esc(it.before) + '" alt="' + esc(it.title) + ' (' + T("আগে", "before") + ')" loading="lazy"><span>' + T("আগে", "Before") + '</span></div><div class="g-split"><img src="' + esc(it.after) + '" alt="' + esc(it.title) + ' (' + T("পরে", "after") + ')" loading="lazy"><span class="a">' + T("পরে", "After") + '</span></div>'
-      : '<img src="' + esc(thumb) + '" alt="' + esc(it.title) + '" loading="lazy">';
+      : '<img src="' + esc(thumb) + '" alt="' + esc(it.title) + '" loading="lazy"' + (it.cover_top ? ' style="object-position:center top"' : '') + '>';
     return '<figure class="g-item reveal"><div class="g-media' + (it.type === "slider" ? " g-ba" : "") + '" data-n="' + items.indexOf(it) + '">' + media
       + (it.category ? '<span class="g-tag">' + esc(catName(it.category)) + '</span>' : "")
       + (isVid ? '<div class="g-play"><span></span></div>' : "")

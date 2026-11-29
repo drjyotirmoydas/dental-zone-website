@@ -204,6 +204,35 @@
       "caption_en": "A natural smile restored with a crown after root canal treatment"
     },
     {
+      "title": "পেছনের দাঁতে ইমপ্ল্যান্ট: সার্জারি থেকে এক্স-রে",
+      "category": "ইমপ্ল্যান্ট ও সার্জারি",
+      "type": "photo",
+      "before": "",
+      "after": "",
+      "image": "/assets/media/gallery/imp-dhaka-2026-b.jpg",
+      "video": "",
+      "link": "",
+      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: জীবাণুমুক্ত সার্জারি, মাপমতো ড্রিলিং ও ইমপ্ল্যান্ট স্থাপন",
+      "show": true,
+      "title_en": "Back tooth implant: surgery to X-ray",
+      "caption_en": "Dhaka chamber, November 2026: sterile surgery, measured drilling and implant placement",
+      "cover_top": true
+    },
+    {
+      "title": "দাঁত তোলার পর বোন গ্রাফট ও পিআরএফ দিয়ে হাড় সংরক্ষণ",
+      "category": "ইমপ্ল্যান্ট ও সার্জারি",
+      "type": "photo",
+      "before": "",
+      "after": "",
+      "image": "/assets/media/gallery/bone-graft-prf-2026.jpg",
+      "video": "",
+      "link": "",
+      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: রোগীর নিজের রক্ত থেকে পিআরএফ, বোন গ্রাফট ও মেমব্রেন দিয়ে ভবিষ্যৎ ইমপ্ল্যান্টের জন্য হাড় সংরক্ষণ",
+      "show": true,
+      "title_en": "Bone graft and PRF to preserve bone after extraction",
+      "caption_en": "Dhaka chamber, November 2026: PRF from the patient's own blood, bone graft and membrane to keep the bone for a future implant"
+    },
+    {
       "title": "দুটি ইমপ্ল্যান্টের ওপর সামনের দাঁতের ব্রিজ",
       "category": "ইমপ্ল্যান্ট ও সার্জারি",
       "type": "slider",
@@ -650,34 +679,6 @@
       "show": true,
       "title_en": "All-on-4: full-arch implants",
       "caption_en": "Before, implant X-ray, prosthesis and after"
-    },
-    {
-      "title": "পেছনের দাঁতে ইমপ্ল্যান্ট: সার্জারি থেকে এক্স-রে",
-      "category": "ইমপ্ল্যান্ট ও সার্জারি",
-      "type": "photo",
-      "before": "",
-      "after": "",
-      "image": "/assets/media/gallery/imp-dhaka-2026-b.jpg",
-      "video": "",
-      "link": "",
-      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: জীবাণুমুক্ত সার্জারি, মাপমতো ড্রিলিং ও ইমপ্ল্যান্ট স্থাপন",
-      "show": true,
-      "title_en": "Back tooth implant: surgery to X-ray",
-      "caption_en": "Dhaka chamber, November 2026: sterile surgery, measured drilling and implant placement"
-    },
-    {
-      "title": "দাঁত তোলার পর বোন গ্রাফট ও পিআরএফ দিয়ে হাড় সংরক্ষণ",
-      "category": "ইমপ্ল্যান্ট ও সার্জারি",
-      "type": "photo",
-      "before": "",
-      "after": "",
-      "image": "/assets/media/gallery/bone-graft-prf-2026.jpg",
-      "video": "",
-      "link": "",
-      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: রোগীর নিজের রক্ত থেকে পিআরএফ, বোন গ্রাফট ও মেমব্রেন দিয়ে ভবিষ্যৎ ইমপ্ল্যান্টের জন্য হাড় সংরক্ষণ",
-      "show": true,
-      "title_en": "Bone graft and PRF to preserve bone after extraction",
-      "caption_en": "Dhaka chamber, November 2026: PRF from the patient's own blood, bone graft and membrane to keep the bone for a future implant"
     },
     {
       "title": "ইমপ্ল্যান্ট থেকে স্থায়ী ক্রাউন",

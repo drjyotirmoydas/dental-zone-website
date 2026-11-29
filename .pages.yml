@@ -67,6 +67,10 @@ content:
             label: ওয়েবসাইটে দেখাবে
             type: boolean
             default: true
+          - name: cover_top
+            label: কার্ডে ছবির ওপরের অংশ দেখাবে
+            type: boolean
+            default: false
   - name: explainers
     label: চিকিৎসার ৩ডি ভিডিও (ইউটিউব)
     type: file
