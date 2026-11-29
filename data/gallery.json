@@ -666,6 +666,20 @@
       "caption_en": "Dhaka chamber, November 2026: sterile surgery, measured drilling and implant placement"
     },
     {
+      "title": "দাঁত তোলার পর বোন গ্রাফট ও পিআরএফ দিয়ে হাড় সংরক্ষণ",
+      "category": "ইমপ্ল্যান্ট ও সার্জারি",
+      "type": "photo",
+      "before": "",
+      "after": "",
+      "image": "/assets/media/gallery/bone-graft-prf-2026.jpg",
+      "video": "",
+      "link": "",
+      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: রোগীর নিজের রক্ত থেকে পিআরএফ, বোন গ্রাফট ও মেমব্রেন দিয়ে ভবিষ্যৎ ইমপ্ল্যান্টের জন্য হাড় সংরক্ষণ",
+      "show": true,
+      "title_en": "Bone graft and PRF to preserve bone after extraction",
+      "caption_en": "Dhaka chamber, November 2026: PRF from the patient's own blood, bone graft and membrane to keep the bone for a future implant"
+    },
+    {
       "title": "ইমপ্ল্যান্ট থেকে স্থায়ী ক্রাউন",
       "category": "ইমপ্ল্যান্ট ও সার্জারি",
       "type": "photo",
@@ -902,20 +916,6 @@
       "show": true,
       "title_en": "Bone grafting after extraction",
       "caption_en": ""
-    },
-    {
-      "title": "দাঁত তোলার পর পিআরএফ দিয়ে সকেট সংরক্ষণ",
-      "category": "ইমপ্ল্যান্ট ও সার্জারি",
-      "type": "photo",
-      "before": "",
-      "after": "",
-      "image": "/assets/media/gallery/socket-preservation-prf.jpg",
-      "video": "",
-      "link": "",
-      "caption": "রোগীর নিজের রক্ত থেকে তৈরি পিআরএফ, ভবিষ্যৎ ইমপ্ল্যান্টের জন্য হাড় সংরক্ষণ",
-      "show": true,
-      "title_en": "Socket preservation with PRF after extraction",
-      "caption_en": "PRF made from the patient's own blood, preserving bone for a future implant"
     },
     {
       "title": "হারানো দাঁতে উপর-নিচ দুই পাটির ডেনচার",
