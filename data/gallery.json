@@ -652,6 +652,20 @@
       "caption_en": "Before, implant X-ray, prosthesis and after"
     },
     {
+      "title": "পেছনের দাঁতে ইমপ্ল্যান্ট: সার্জারি থেকে এক্স-রে",
+      "category": "ইমপ্ল্যান্ট ও সার্জারি",
+      "type": "photo",
+      "before": "",
+      "after": "",
+      "image": "/assets/media/gallery/imp-dhaka-2026-b.jpg",
+      "video": "",
+      "link": "",
+      "caption": "ঢাকা চেম্বার, নভেম্বর ২০২৬: জীবাণুমুক্ত সার্জারি, মাপমতো ড্রিলিং ও ইমপ্ল্যান্ট স্থাপন",
+      "show": true,
+      "title_en": "Back tooth implant: surgery to X-ray",
+      "caption_en": "Dhaka chamber, November 2026: sterile surgery, measured drilling and implant placement"
+    },
+    {
       "title": "ইমপ্ল্যান্ট থেকে স্থায়ী ক্রাউন",
       "category": "ইমপ্ল্যান্ট ও সার্জারি",
       "type": "photo",
@@ -762,20 +776,6 @@
       "show": true,
       "title_en": "Front tooth implant, stage by stage",
       "caption_en": "Before treatment, implant X-ray and after the second-stage surgery"
-    },
-    {
-      "title": "ধাপে ধাপে মাপমতো ইমপ্ল্যান্ট স্থাপন",
-      "category": "ইমপ্ল্যান্ট ও সার্জারি",
-      "type": "photo",
-      "before": "",
-      "after": "",
-      "image": "/assets/media/gallery/imp-dhaka-2026.jpg",
-      "video": "",
-      "link": "",
-      "caption": "ওপিজি দেখে পরিকল্পনা, পাইলট ড্রিল থেকে চূড়ান্ত ইমপ্ল্যান্ট",
-      "show": true,
-      "title_en": "Implant placed step by step to plan",
-      "caption_en": "Planned on OPG, from pilot drill to final implant"
     },
     {
       "title": "সামনের দাঁতে ইমপ্ল্যান্ট: এক্স-রে যাচাই",
