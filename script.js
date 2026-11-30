@@ -7,12 +7,12 @@
 const EN = document.documentElement.lang === "en";   // English page lives at /en/
 const ROOT = EN ? "../" : "";
 const CHAMBERS = {
-  dhaka:     { name: "দি ডেন্টাল জোন, ঢাকা (মিরপুর)",       wa: "8801728885550", days: [6,0,1,2,3], daysText: "শনি–বুধবার, সন্ধ্যা ৬টা–রাত ১০টা" },
+  dhaka:     { name: "দি ডেন্টাল জোন, ঢাকা (মিরপুর)",       wa: "8801728885550", days: [6,0,1,2,3,4,5], daysText: "প্রতিদিন, সন্ধ্যা ৬টা–রাত ১০টা" },
   madaripur: { name: "দি ডেন্টাল জোন, মাদারীপুর (মেডিসিন মার্কেট)", wa: "8801728885550", days: [4,5], daysText: "বৃহস্পতি ও শুক্রবার" },
   planet:    { name: "প্ল্যানেট হাসপাতাল, মাদারীপুর",           wa: "8801728885550", days: [4,5], daysText: "বৃহস্পতি ও শুক্রবার" }
 };
 if (EN) {
-  CHAMBERS.dhaka.name = "The Dental Zone, Dhaka (Mirpur)"; CHAMBERS.dhaka.daysText = "Saturday to Wednesday, 6 pm to 10 pm";
+  CHAMBERS.dhaka.name = "The Dental Zone, Dhaka (Mirpur)"; CHAMBERS.dhaka.daysText = "Every day, 6 pm to 10 pm";
   CHAMBERS.madaripur.name = "The Dental Zone, Madaripur (Medicine Market)"; CHAMBERS.madaripur.daysText = "Thursday and Friday";
   CHAMBERS.planet.name = "Planet Hospital, Madaripur"; CHAMBERS.planet.daysText = "Thursday and Friday";
 }
