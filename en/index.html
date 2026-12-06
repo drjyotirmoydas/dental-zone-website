@@ -92,8 +92,8 @@
   <nav class="nav" aria-label="Main menu">
    <a href="#doctor">Doctor</a>
    <a href="#services">Services</a>
-   <a href="#cases">Our Cases</a>
    <a href="#how">How It Works</a>
+   <a href="#cases">Our Cases</a>
    <a href="#chambers">Chambers</a>
    <a href="#faq">FAQ</a>
    <a class="btn btn-wa btn-sm" href="#appointment"><svg><use href="#i-wa"/></svg>Book a Serial</a>
@@ -223,6 +223,22 @@
  </div>
 </section>
 
+<!-- EXPLAINERS (animated, drawn by explainer.js) -->
+<section class="explain" id="how">
+ <div class="container">
+  <div class="sec-head reveal">
+   <span class="eyebrow">How it works</span>
+   <h2>See the treatment steps in animation</h2>
+   <p>How the main treatments are done, step by step in simple terms.</p>
+  </div>
+  <div class="ex-tabs" id="exTabs" role="tablist"></div>
+  <div class="ex-mode" id="exMode" hidden><button type="button" data-m="anim" class="on">Animation</button><button type="button" data-m="video">3D video</button></div>
+  <div class="ex-stage reveal"><canvas id="exCanvas" width="1080" height="1080" aria-label="Treatment animation"></canvas>
+   <div class="ex-video" id="exVideo" hidden></div>
+   <button class="ex-play" id="exPlay" aria-label="Pause/play">❚❚</button></div>
+ </div>
+</section>
+
 <!-- RESULTS (content comes from data/gallery.json; edit it from the admin panel) -->
 <section class="results" id="cases">
  <div class="container">
@@ -286,22 +302,6 @@
    <div class="step reveal"><div class="n">03</div><h3>Treatment plan</h3><p>Options, duration and cost discussed with the patient.</p></div>
    <div class="step reveal"><div class="n">04</div><h3>Treatment and follow-up</h3><p>Treatment according to plan, with regular follow-up.</p></div>
   </div>
- </div>
-</section>
-
-<!-- EXPLAINERS (animated, drawn by explainer.js) -->
-<section class="explain" id="how">
- <div class="container">
-  <div class="sec-head reveal">
-   <span class="eyebrow">How it works</span>
-   <h2>See the treatment steps in animation</h2>
-   <p>How the main treatments are done, step by step in simple terms.</p>
-  </div>
-  <div class="ex-tabs" id="exTabs" role="tablist"></div>
-  <div class="ex-mode" id="exMode" hidden><button type="button" data-m="anim" class="on">Animation</button><button type="button" data-m="video">3D video</button></div>
-  <div class="ex-stage reveal"><canvas id="exCanvas" width="1080" height="1080" aria-label="Treatment animation"></canvas>
-   <div class="ex-video" id="exVideo" hidden></div>
-   <button class="ex-play" id="exPlay" aria-label="Pause/play">❚❚</button></div>
  </div>
 </section>
 
