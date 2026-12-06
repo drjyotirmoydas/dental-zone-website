@@ -93,8 +93,8 @@
   <nav class="nav" aria-label="প্রধান মেনু">
    <a href="#doctor">চিকিৎসক</a>
    <a href="#services">সেবাসমূহ</a>
-   <a href="#cases">আমাদের চিকিৎসা</a>
    <a href="#how">চিকিৎসা পদ্ধতি</a>
+   <a href="#cases">আমাদের চিকিৎসা</a>
    <a href="#chambers">চেম্বারসমূহ</a>
    <a href="#faq">প্রশ্নোত্তর</a>
    <a class="btn btn-wa btn-sm" href="#appointment"><svg><use href="#i-wa"/></svg>সিরিয়াল নিন</a>
@@ -224,6 +224,22 @@
  </div>
 </section>
 
+<!-- EXPLAINERS (animated, drawn by explainer.js) -->
+<section class="explain" id="how">
+ <div class="container">
+  <div class="sec-head reveal">
+   <span class="eyebrow">চিকিৎসা কীভাবে হয় · How it works</span>
+   <h2>অ্যানিমেশনে দেখুন চিকিৎসার ধাপ</h2>
+   <p>প্রধান চিকিৎসাগুলো কীভাবে করা হয়, সহজ ভাষায় ধাপে ধাপে।</p>
+  </div>
+  <div class="ex-tabs" id="exTabs" role="tablist"></div>
+  <div class="ex-mode" id="exMode" hidden><button type="button" data-m="anim" class="on">অ্যানিমেশন</button><button type="button" data-m="video">৩ডি ভিডিও</button></div>
+  <div class="ex-stage reveal"><canvas id="exCanvas" width="1080" height="1080" aria-label="চিকিৎসার অ্যানিমেশন"></canvas>
+   <div class="ex-video" id="exVideo" hidden></div>
+   <button class="ex-play" id="exPlay" aria-label="থামান/চালান">❚❚</button></div>
+ </div>
+</section>
+
 <!-- RESULTS (content comes from data/gallery.json; edit it from the admin panel) -->
 <section class="results" id="cases">
  <div class="container">
@@ -287,22 +303,6 @@
    <div class="step reveal"><div class="n">০৩</div><h3>চিকিৎসা পরিকল্পনা</h3><p>বিকল্পসমূহ, সময় ও খরচ নিয়ে রোগীর সাথে আলোচনা।</p></div>
    <div class="step reveal"><div class="n">০৪</div><h3>চিকিৎসা ও ফলো-আপ</h3><p>পরিকল্পনা অনুযায়ী চিকিৎসা এবং নিয়মিত ফলো-আপ।</p></div>
   </div>
- </div>
-</section>
-
-<!-- EXPLAINERS (animated, drawn by explainer.js) -->
-<section class="explain" id="how">
- <div class="container">
-  <div class="sec-head reveal">
-   <span class="eyebrow">চিকিৎসা কীভাবে হয় · How it works</span>
-   <h2>অ্যানিমেশনে দেখুন চিকিৎসার ধাপ</h2>
-   <p>প্রধান চিকিৎসাগুলো কীভাবে করা হয়, সহজ ভাষায় ধাপে ধাপে।</p>
-  </div>
-  <div class="ex-tabs" id="exTabs" role="tablist"></div>
-  <div class="ex-mode" id="exMode" hidden><button type="button" data-m="anim" class="on">অ্যানিমেশন</button><button type="button" data-m="video">৩ডি ভিডিও</button></div>
-  <div class="ex-stage reveal"><canvas id="exCanvas" width="1080" height="1080" aria-label="চিকিৎসার অ্যানিমেশন"></canvas>
-   <div class="ex-video" id="exVideo" hidden></div>
-   <button class="ex-play" id="exPlay" aria-label="থামান/চালান">❚❚</button></div>
  </div>
 </section>
 
