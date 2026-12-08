@@ -32,3 +32,8 @@ English summary: static one-page site. Gallery content lives in data/gallery.jso
 The site has an English page at drjyotirmoy.com/en/ with a বাংলা / English switch (flags) in the header; Bangla stays the default.
 - Page text lives in `en/index.html` (Bangla text in `index.html`). Change both when you edit wording, phone numbers or hours.
 - Each gallery item has `English title` and `English caption` fields in the admin panel. If they are empty, the English page shows the Bangla title.
+
+## Speed: fonts and gallery thumbnails (December 2026)
+- Bangla fonts are trimmed WOFF2 files in `assets/fonts/` (`*.woff2`). The old `.ttf` files are kept only as sources; the site no longer loads them.
+- The gallery grid shows small WebP copies from `assets/media/thumbs/`; the lightbox still opens the full photo. New photos uploaded from the admin panel work straight away (the grid falls back to the full photo). To make thumbnails for them, run `python3 tools/make-thumbs.py` and commit the new files.
+- Doctor photo comes in 3 sizes (`dr-jyotirmoy-das-320/480.webp` + original); a small avatar `dr-jyotirmoy-das-168.webp` is used for the round photos. If the portrait changes, replace all four.

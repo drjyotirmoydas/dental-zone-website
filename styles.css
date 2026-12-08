@@ -1,8 +1,10 @@
 /* The Dental Zone · Dr. Jyotirmoy Das — site styles */
-@font-face{font-family:"Noto Sans Bengali";src:url(assets/fonts/NotoSansBengali-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans Bengali";src:url(assets/fonts/NotoSansBengali-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:"Noto Sans Bengali";src:url(assets/fonts/NotoSansBengali-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Noto Serif Bengali";src:url(assets/fonts/NotoSerifBengali-VF.ttf) format("truetype");font-weight:100 900;font-display:swap}
+/* Bangla fonts: WOFF2, trimmed to Bangla + Latin characters (about 70% smaller than the old TTF files).
+   local() lets phones that already have Noto Sans Bengali (most Android) skip the download. */
+@font-face{font-family:"Noto Sans Bengali";src:local("Noto Sans Bengali Regular"),local("NotoSansBengali-Regular"),url(assets/fonts/NotoSansBengali-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Bengali";src:local("Noto Sans Bengali SemiBold"),local("NotoSansBengali-SemiBold"),url(assets/fonts/NotoSansBengali-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Noto Sans Bengali";src:local("Noto Sans Bengali Bold"),local("NotoSansBengali-Bold"),url(assets/fonts/NotoSansBengali-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Serif Bengali";src:url(assets/fonts/NotoSerifBengali-VF-700-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
 
 :root{
   --blue:#1D5FA8; --blue-d:#103A6E; --blue-dd:#0A2648; --sky:#EAF3FD; --sky2:#F5F9FE;
@@ -212,11 +214,11 @@ footer{background:var(--blue-dd);color:#bcd3ee;padding:3.5rem 0 0;font-size:.94r
 footer p+p{margin-top:.7rem}
 footer .f-ch{display:block;color:#fff;font-weight:600}
 footer p a{color:#fff;font-weight:600}
-footer h4{color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:.8rem}
 footer ul{list-style:none;display:grid;gap:.35rem}
 footer a:hover{color:#fff}
 .f-brand{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
-.f-brand img{width:60px;height:60px;background:#fff;border-radius:50%;padding:5px}
+.f-brand img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
 .f-brand b{color:#fff;font-size:1.25rem;display:block;line-height:1.2}
 .social{display:flex;gap:.6rem;margin-top:1rem}
 .social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
