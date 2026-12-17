@@ -155,7 +155,11 @@ $$("[data-count]").forEach(el => cIO.observe(el));
     modeEl.hidden = g.vids.length < 2;
     modeEl.innerHTML = g.vids.length < 2 ? "" : g.vids.map((x, k) => '<button type="button" data-v="' + k + '" class="' + (k === vi ? "on" : "") + '">' + btnLabel(x) + '</button>').join("");
     const name = esc(g.name) + (g.vids.length > 1 ? " · " + btnLabel(v) : "");
-    vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + name + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span></span></button>';
+    /* HD preview (1280x720) on big screens, smaller on phones; if YouTube has no HD still it sends a 120px placeholder, so fall back */
+    const yi = q => "https://i.ytimg.com/vi/" + id + "/" + q + ".jpg";
+    vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + name + '"><img src="' + yi("maxresdefault") + '" srcset="' + yi("hqdefault") + ' 480w, ' + yi("sddefault") + ' 640w, ' + yi("maxresdefault") + ' 1280w" sizes="(max-width: 1040px) 100vw, 1000px" alt="" loading="lazy" decoding="async" width="1280" height="720"><span></span></button>';
+    const im = $(".ex-yt img", vid), lo = () => { if (im.dataset.lo) return; im.dataset.lo = 1; im.removeAttribute("srcset"); im.src = yi("hqdefault"); };
+    im.onerror = lo; im.onload = () => { if (im.naturalWidth < 200) lo(); };
     $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + name + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
   }
   tabs.onclick = e => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.i; vi = 0; showVideo(); } };

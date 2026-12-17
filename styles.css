@@ -342,7 +342,7 @@ footer a:hover{color:#fff}
 .ex-tabs button i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:.85em}
 .ex-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,95,168,.3)}
 .ex-tabs button.on i{background:rgba(255,255,255,.2)}
-.ex-stage{position:relative;max-width:860px;background:#0b1f3a;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,58,110,.18)}
+.ex-stage{position:relative;max-width:1000px;background:#0b1f3a;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,58,110,.18)}
 @media(max-width:600px){.ex-stage{border-radius:18px}}
 
 /* before / after */
