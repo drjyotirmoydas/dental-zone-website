@@ -10,6 +10,16 @@
       "key": "crown",
       "label": "ক্রাউন (ক্যাপ)",
       "youtube": "https://www.youtube.com/shorts/g55YUOM9l2c",
+      "show": true,
+      "button": "ক্যাপ ভিডিও",
+      "button_en": "Crown video"
+    },
+    {
+      "key": "crown",
+      "label": "ব্রিজ",
+      "button": "ব্রিজ ভিডিও",
+      "button_en": "Bridge video",
+      "youtube": "https://www.youtube.com/watch?v=3FkE7hw9oDc",
       "show": true
     },
     {

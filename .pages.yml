@@ -78,7 +78,7 @@ content:
     format: json
     fields:
       - name: videos
-        label: ভিডিও (প্রতিটি চিকিৎসার জন্য একটি ইউটিউব লিংক; খালি রাখলে শুধু অ্যানিমেশন দেখাবে)
+        label: ভিডিও (প্রতিটি চিকিৎসার জন্য এক বা একাধিক ইউটিউব লিংক; একই কোড দুইবার দিলে দুইটি বোতাম দেখাবে; খালি রাখলে শুধু অ্যানিমেশন দেখাবে)
         type: object
         list: true
         fields:
@@ -90,6 +90,12 @@ content:
             type: string
           - name: youtube
             label: ইউটিউব লিংক
+            type: string
+          - name: button
+            label: বোতামের লেখা (একই চিকিৎসায় একাধিক ভিডিও থাকলে, যেমন "ব্রিজ ভিডিও")
+            type: string
+          - name: button_en
+            label: Button text (English page)
             type: string
           - name: show
             label: দেখাবে

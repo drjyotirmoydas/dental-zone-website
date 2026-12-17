@@ -147,25 +147,34 @@ $$("[data-count]").forEach(el => cIO.observe(el));
   const cv = $("#exCanvas"); if (!cv || !window.DZExplainer) return;
   const X = window.DZExplainer, ctx = cv.getContext("2d"), tabs = $("#exTabs"), play = $("#exPlay");
   const modeEl = $("#exMode"), vid = $("#exVideo");
-  const SHORT = EN ? ["Root Canal", "Crown", "Implant", "Braces", "Veneers"] : ["রুট ক্যানেল", "ক্রাউন (ক্যাপ)", "ইমপ্ল্যান্ট", "ব্রেস", "ভিনিয়ার"];
+  const SHORT = EN ? ["Root Canal", "Crown & Bridge", "Implant", "Braces", "Veneers"] : ["রুট ক্যানেল", "ক্যাপ ও ব্রিজ", "ইমপ্ল্যান্ট", "ব্রেস", "ভিনিয়ার"];
   let cur = 0, t0 = performance.now(), paused = false, pausedAt = 0, visible = false, mode = "anim";
   const VIDS = {};
   tabs.innerHTML = X.SCENES.map((s, i) => '<button type="button" role="tab" class="' + (i ? "" : "on") + '"><i>' + bnDigits(i + 1) + '</i>' + (SHORT[i] || s.title) + '</button>').join("");
   const mark = () => $$("button", tabs).forEach((x, k) => x.classList.toggle("on", k === cur));
-  const vidFor = i => ytId(VIDS[X.SCENES[i].key] || "");
+  /* a treatment can have more than one video (e.g. crown + bridge): one switch button per video */
+  const vidsFor = i => (VIDS[X.SCENES[i].key] || []);
+  let vi = 0, modeKey = -1;
+  const btnLabel = v => esc(EN ? (v.button_en || v.button || "3D video") : (v.button || "৩ডি ভিডিও"));
   function setMode(m){
-    const id = vidFor(cur);
-    mode = id ? m : "anim";
-    modeEl.hidden = !id;
-    $$("button", modeEl).forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+    const list = vidsFor(cur);
+    if (modeKey !== cur) {   // rebuild the switch for this treatment
+      modeKey = cur; vi = 0;
+      modeEl.innerHTML = '<button type="button" data-m="anim">' + T("অ্যানিমেশন", "Animation") + '</button>' +
+        list.map((v, k) => '<button type="button" data-m="video" data-v="' + k + '">' + btnLabel(v) + '</button>').join("");
+    }
+    mode = list.length ? m : "anim";
+    modeEl.hidden = !list.length;
+    $$("button", modeEl).forEach(b => b.classList.toggle("on", b.dataset.m === mode && (mode === "anim" || +b.dataset.v === vi)));
     if (mode === "video") {
-      vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + '"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""><span></span></button>';
-      $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
+      const v = list[vi], id = v.id;
+      vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + btnLabel(v) + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy"><span></span></button>';
+      $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + btnLabel(v) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
       vid.hidden = false; play.hidden = true;
     } else { vid.innerHTML = ""; vid.hidden = true; play.hidden = false; }
   }
   $$("button", tabs).forEach((b, i) => b.onclick = () => { cur = i; t0 = performance.now(); paused = false; play.textContent = "❚❚"; mark(); setMode("video"); });
-  modeEl.onclick = e => { const b = e.target.closest("button"); if (b) { setMode(b.dataset.m); t0 = performance.now(); } };
+  modeEl.onclick = e => { const b = e.target.closest("button"); if (b) { if (b.dataset.v) vi = +b.dataset.v; setMode(b.dataset.m); t0 = performance.now(); } };
   play.onclick = () => { paused = !paused; play.textContent = paused ? "▶" : "❚❚"; if (paused) pausedAt = performance.now(); else t0 += performance.now() - pausedAt; };
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
   const loop = now => {
@@ -179,7 +188,7 @@ $$("[data-count]").forEach(el => cIO.observe(el));
   fetch(ROOT + "data/explainers.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw 0; return r.json(); })
     .catch(() => window.EXPLAINER_FALLBACK || {})
-    .then(d => { (d.videos || []).forEach(v => { if (v.show !== false && v.youtube) VIDS[v.key] = v.youtube; }); setMode("video"); });
+    .then(d => { (d.videos || []).forEach(v => { const id = v.show !== false && ytId(v.youtube || ""); if (id) (VIDS[v.key] = VIDS[v.key] || []).push({ id, button: v.button, button_en: v.button_en }); }); modeKey = -1; setMode("video"); });
   document.fonts.ready.then(() => { X.draw(ctx, 0, 0.5); requestAnimationFrame(loop); });
 })();
 
