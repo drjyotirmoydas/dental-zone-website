@@ -142,54 +142,39 @@ const cIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .5 });
 $$("[data-count]").forEach(el => cIO.observe(el));
 
-/* ---- animated treatment explainers (+ optional 3D YouTube video per treatment, data/explainers.json) ---- */
+/* ---- treatment videos ("How it works"): YouTube only, list in data/explainers.json (editable from the admin panel) ---- */
 (function(){
-  const cv = $("#exCanvas"); if (!cv || !window.DZExplainer) return;
-  const X = window.DZExplainer, ctx = cv.getContext("2d"), tabs = $("#exTabs"), play = $("#exPlay");
-  const modeEl = $("#exMode"), vid = $("#exVideo");
-  const SHORT = EN ? ["Root Canal", "Crown & Bridge", "Implant", "Braces", "Veneers"] : ["রুট ক্যানেল", "ক্যাপ ও ব্রিজ", "ইমপ্ল্যান্ট", "ব্রেস", "ভিনিয়ার"];
-  let cur = 0, t0 = performance.now(), paused = false, pausedAt = 0, visible = false, mode = "anim";
-  const VIDS = {};
-  tabs.innerHTML = X.SCENES.map((s, i) => '<button type="button" role="tab" class="' + (i ? "" : "on") + '"><i>' + bnDigits(i + 1) + '</i>' + (SHORT[i] || s.title) + '</button>').join("");
-  const mark = () => $$("button", tabs).forEach((x, k) => x.classList.toggle("on", k === cur));
-  /* a treatment can have more than one video (e.g. crown + bridge): one switch button per video */
-  const vidsFor = i => (VIDS[X.SCENES[i].key] || []);
-  let vi = 0, modeKey = -1;
-  const btnLabel = v => esc(EN ? (v.button_en || v.button || "3D video") : (v.button || "৩ডি ভিডিও"));
-  function setMode(m){
-    const list = vidsFor(cur);
-    if (modeKey !== cur) {   // rebuild the switch for this treatment
-      modeKey = cur; vi = 0;
-      modeEl.innerHTML = '<button type="button" data-m="anim">' + T("অ্যানিমেশন", "Animation") + '</button>' +
-        list.map((v, k) => '<button type="button" data-m="video" data-v="' + k + '">' + btnLabel(v) + '</button>').join("");
-    }
-    mode = list.length ? m : "anim";
-    modeEl.hidden = !list.length;
-    $$("button", modeEl).forEach(b => b.classList.toggle("on", b.dataset.m === mode && (mode === "anim" || +b.dataset.v === vi)));
-    if (mode === "video") {
-      const v = list[vi], id = v.id;
-      vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + btnLabel(v) + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span></span></button>';
-      $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + btnLabel(v) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
-      vid.hidden = false; play.hidden = true;
-    } else { vid.innerHTML = ""; vid.hidden = true; play.hidden = false; }
+  const tabs = $("#exTabs"), modeEl = $("#exMode"), vid = $("#exVideo"); if (!tabs || !vid) return;
+  /* tab names by treatment code, in the owner's service order */
+  const NAMES = { rct: ["রুট ক্যানেল", "Root Canal"], crown: ["ক্যাপ ও ব্রিজ", "Crown & Bridge"], implant: ["ইমপ্ল্যান্ট", "Implant"], braces: ["ব্রেস", "Braces"], veneer: ["ভিনিয়ার", "Veneers"] };
+  const btnLabel = v => esc(EN ? (v.button_en || v.button || "Video") : (v.button || "ভিডিও"));
+  let groups = [], cur = 0, vi = 0;
+  function showVideo(){
+    const g = groups[cur], v = g.vids[vi], id = v.id;
+    $$("button", tabs).forEach((x, k) => { x.classList.toggle("on", k === cur); x.setAttribute("aria-selected", k === cur); });
+    modeEl.hidden = g.vids.length < 2;
+    modeEl.innerHTML = g.vids.length < 2 ? "" : g.vids.map((x, k) => '<button type="button" data-v="' + k + '" class="' + (k === vi ? "on" : "") + '">' + btnLabel(x) + '</button>').join("");
+    const name = esc(g.name) + (g.vids.length > 1 ? " · " + btnLabel(v) : "");
+    vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + name + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span></span></button>';
+    $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + name + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
   }
-  $$("button", tabs).forEach((b, i) => b.onclick = () => { cur = i; t0 = performance.now(); paused = false; play.textContent = "❚❚"; mark(); setMode("video"); });
-  modeEl.onclick = e => { const b = e.target.closest("button"); if (b) { if (b.dataset.v) vi = +b.dataset.v; setMode(b.dataset.m); t0 = performance.now(); } };
-  play.onclick = () => { paused = !paused; play.textContent = paused ? "▶" : "❚❚"; if (paused) pausedAt = performance.now(); else t0 += performance.now() - pausedAt; };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
-  const loop = now => {
-    if (visible && !paused && mode === "anim") {
-      let t = (now - t0) / 1000;
-      if (t > X.duration(cur)) { cur = (cur + 1) % X.SCENES.length; t0 = now; t = 0; mark(); setMode("video"); }
-      X.draw(ctx, cur, t);
-    }
-    requestAnimationFrame(loop);
-  };
+  tabs.onclick = e => { const b = e.target.closest("button"); if (b) { cur = +b.dataset.i; vi = 0; showVideo(); } };
+  modeEl.onclick = e => { const b = e.target.closest("button"); if (b) { vi = +b.dataset.v; showVideo(); } };
   fetch(ROOT + "data/explainers.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw 0; return r.json(); })
-    .catch(() => window.EXPLAINER_FALLBACK || {})
-    .then(d => { (d.videos || []).forEach(v => { const id = v.show !== false && ytId(v.youtube || ""); if (id) (VIDS[v.key] = VIDS[v.key] || []).push({ id, button: v.button, button_en: v.button_en }); }); modeKey = -1; setMode("video"); });
-  document.fonts.ready.then(() => { X.draw(ctx, 0, 0.5); requestAnimationFrame(loop); });
+    .catch(() => ({}))
+    .then(d => {
+      const byKey = {};
+      (d.videos || []).forEach(v => {
+        const id = v.show !== false && ytId(v.youtube || ""); if (!id) return;
+        if (!byKey[v.key]) { const n = NAMES[v.key]; byKey[v.key] = { name: n ? n[EN ? 1 : 0] : (v.label || v.key), vids: [] }; groups.push(byKey[v.key]); }
+        byKey[v.key].vids.push({ id, button: v.button, button_en: v.button_en });
+      });
+      const sec = $("#how");
+      if (!groups.length) { if (sec) sec.hidden = true; return; }
+      tabs.innerHTML = groups.map((g, i) => '<button type="button" role="tab" data-i="' + i + '"><i>' + bnDigits(i + 1) + '</i>' + esc(g.name) + '</button>').join("");
+      showVideo();
+    });
 })();
 
 /* ---- before/after sliders + gallery (data/gallery.json, edited from the admin panel) ---- */
