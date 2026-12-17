@@ -159,7 +159,7 @@ $$("[data-count]").forEach(el => cIO.observe(el));
     modeEl.hidden = !id;
     $$("button", modeEl).forEach(b => b.classList.toggle("on", b.dataset.m === mode));
     if (mode === "video") {
-      vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + '"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt=""><span></span></button>';
+      vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + '"><img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span></span></button>';
       $(".ex-yt", vid).onclick = () => { vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; };
       vid.hidden = false; play.hidden = true;
     } else { vid.innerHTML = ""; vid.hidden = true; play.hidden = false; }
@@ -186,6 +186,9 @@ $$("[data-count]").forEach(el => cIO.observe(el));
 /* ---- before/after sliders + gallery (data/gallery.json, edited from the admin panel) ---- */
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rel = p => { p = String(p || ""); return !p || /^https?:/.test(p) ? p : ROOT + p.replace(/^\//, ""); };
+/* grid thumbnails: small WebP copies in assets/media/thumbs/ (made by tools/make-thumbs.py); if one is missing the original loads instead */
+const thumb = p => { const m = String(p || "").match(/assets\/media\/(?:cases|gallery|featured)\/([^\/?#]+)\.(?:jpe?g|png|webp)$/i); return m ? ROOT + "assets/media/thumbs/" + m[1] + ".webp" : p; };
+const timg = (p, alt, extra) => { const t = thumb(p); return '<img src="' + esc(t) + '"' + (t !== p ? ' data-full="' + esc(p) + '" onerror="this.onerror=null;this.src=this.dataset.full"' : '') + ' alt="' + esc(alt) + '" loading="lazy" decoding="async"' + (extra || '') + '>'; };
 function ytId(u){ const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ""; }
 
 let goToSlide = () => {};
@@ -205,7 +208,7 @@ function setupSliders(all, order){
   }
   function setCat(c){
     list = c === "সব" ? all : all.filter(i => i.category === c);
-    $("#baThumbs").innerHTML = list.map(it => '<button type="button" aria-label="' + esc(it.title) + '"><img src="' + esc(it.after) + '" alt="" loading="lazy"></button>').join("");
+    $("#baThumbs").innerHTML = list.map(it => '<button type="button" aria-label="' + esc(it.title) + '">' + timg(it.after, "") + '</button>').join("");
     $$("#baThumbs button").forEach((b, i) => b.onclick = () => show(i));
     $("#baThumbs").scrollTop = 0; idx = 0;
   }
@@ -246,11 +249,11 @@ function renderGallery(data){
   const LIMIT = 8; let showAll = false, curCat = "সব";
   function card(it){
     const yt = it.type === "youtube" ? ytId(it.link) : "";
-    const thumb = it.image || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : ROOT + "assets/img/og-cover.jpg");
+    const cover = it.image || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : ROOT + "assets/img/og-cover.jpg");
     const isVid = it.type === "video" || it.type === "youtube" || it.type === "facebook";
     const media = it.type === "slider"
-      ? '<div class="g-split"><img src="' + esc(it.before) + '" alt="' + esc(it.title) + ' (' + T("আগে", "before") + ')" loading="lazy"><span>' + T("আগে", "Before") + '</span></div><div class="g-split"><img src="' + esc(it.after) + '" alt="' + esc(it.title) + ' (' + T("পরে", "after") + ')" loading="lazy"><span class="a">' + T("পরে", "After") + '</span></div>'
-      : '<img src="' + esc(thumb) + '" alt="' + esc(it.title) + '" loading="lazy"' + (it.cover_top ? ' style="object-position:center top"' : '') + '>';
+      ? '<div class="g-split">' + timg(it.before, it.title + ' (' + T("আগে", "before") + ')') + '<span>' + T("আগে", "Before") + '</span></div><div class="g-split">' + timg(it.after, it.title + ' (' + T("পরে", "after") + ')') + '<span class="a">' + T("পরে", "After") + '</span></div>'
+      : timg(cover, it.title, it.cover_top ? ' style="object-position:center top"' : '');
     return '<figure class="g-item reveal"><div class="g-media' + (it.type === "slider" ? " g-ba" : "") + '" data-n="' + items.indexOf(it) + '">' + media
       + (it.category ? '<span class="g-tag">' + esc(catName(it.category)) + '</span>' : "")
       + (isVid ? '<div class="g-play"><span></span></div>' : "")
@@ -279,7 +282,8 @@ function renderGallery(data){
 }
 fetch(ROOT + "data/gallery.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw 0; return r.json(); })
-  .catch(() => window.GALLERY_FALLBACK || { items: [] })
+  // backup copy (for opening the site from a folder): loaded only when gallery.json can't be fetched
+  .catch(() => window.GALLERY_FALLBACK || new Promise(res => { const s = document.createElement("script"); s.src = ROOT + "data/gallery-fallback.js?v=20261129d"; s.onload = () => res(window.GALLERY_FALLBACK || { items: [] }); s.onerror = () => res({ items: [] }); document.head.appendChild(s); }))
   .then(renderGallery);
 
 /* ---- links like drjyotirmoy.com/#appointment: keep the section in place while images, maps and the gallery load ---- */
