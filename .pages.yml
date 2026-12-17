@@ -92,7 +92,7 @@ content:
             label: ইউটিউব লিংক
             type: string
           - name: button
-            label: বোতামের লেখা (একই চিকিৎসায় একাধিক ভিডিও থাকলে, যেমন "ব্রিজ ভিডিও")
+            label: বোতামের লেখা (একই চিকিৎসায় একাধিক ভিডিও থাকলে, যেমন "ডেন্টাল ব্রিজ")
             type: string
           - name: button_en
             label: Button text (English page)

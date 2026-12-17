@@ -16,9 +16,9 @@
     },
     {
       "key": "crown",
-      "label": "ব্রিজ",
-      "button": "ব্রিজ ভিডিও",
-      "button_en": "Bridge video",
+      "label": "ডেন্টাল ব্রিজ",
+      "button": "ডেন্টাল ব্রিজ",
+      "button_en": "Dental bridge",
       "youtube": "https://www.youtube.com/watch?v=3FkE7hw9oDc",
       "show": true
     },
