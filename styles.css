@@ -376,10 +376,12 @@ footer a:hover{color:#fff}
 @media (max-width:1180px) and (min-width:861px){.nav{gap:.9rem}.nav a{font-size:.9rem}}
 
 /* explainer: animation / 3D video switch */
-.ex-mode{display:flex;justify-content:center;margin:-.6rem auto 1.2rem;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;width:max-content}
+.ex-mode{display:flex;flex-wrap:wrap;justify-content:center;margin:-.6rem auto 1.2rem;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%}
 .ex-mode[hidden]{display:none}
 .ex-mode button{font:inherit;font-size:.92rem;font-weight:600;border:0;background:none;color:var(--blue-d);padding:.4em 1.1em;border-radius:999px;cursor:pointer}
 .ex-mode button.on{background:var(--red);color:#fff}
+@media(max-width:400px){.ex-mode button{padding:.4em .75em;font-size:.86rem}}
+@media(max-width:360px){.ex-mode button{padding:.4em .6em;font-size:.8rem}}
 .ex-video{position:absolute;inset:0;background:#0b1f3a;display:grid;place-items:center}
 .ex-video[hidden]{display:none}
 .ex-video iframe{width:100%;aspect-ratio:16/9;border:0}
