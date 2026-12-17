@@ -342,9 +342,8 @@ footer a:hover{color:#fff}
 .ex-tabs button i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:.85em}
 .ex-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,95,168,.3)}
 .ex-tabs button.on i{background:rgba(255,255,255,.2)}
-.ex-stage{position:relative;max-width:620px;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,58,110,.18)}
-.ex-stage canvas{width:100%;height:auto;display:block}
-.ex-play{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(16,58,110,.85);color:#fff;font-size:1rem;cursor:pointer}
+.ex-stage{position:relative;max-width:860px;background:#0b1f3a;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(16,58,110,.18)}
+@media(max-width:600px){.ex-stage{border-radius:18px}}
 
 /* before / after */
 .results{background:linear-gradient(180deg,var(--sky2),#fff)}
@@ -382,11 +381,11 @@ footer a:hover{color:#fff}
 .ex-mode button.on{background:var(--red);color:#fff}
 @media(max-width:400px){.ex-mode button{padding:.4em .75em;font-size:.86rem}}
 @media(max-width:360px){.ex-mode button{padding:.4em .6em;font-size:.8rem}}
-.ex-video{position:absolute;inset:0;background:#0b1f3a;display:grid;place-items:center}
+.ex-video{aspect-ratio:16/9;display:grid;place-items:center}
 .ex-video[hidden]{display:none}
 .ex-video iframe{width:100%;aspect-ratio:16/9;border:0}
-.ex-yt{position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer}
-.ex-yt img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ex-yt{position:relative;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+.ex-yt img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .ex-yt span{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#C8202A;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .ex-yt span::after{content:"";position:absolute;left:31px;top:15px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
 
