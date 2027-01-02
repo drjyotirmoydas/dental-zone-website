@@ -144,9 +144,9 @@ $$("[data-count]").forEach(el => cIO.observe(el));
 
 /* ---- treatment videos ("How it works"): YouTube only, list in data/explainers.json (editable from the admin panel) ---- */
 (function(){
-  const tabs = $("#exTabs"), modeEl = $("#exMode"), vid = $("#exVideo"); if (!tabs || !vid) return;
+  const tabs = $("#exTabs"), modeEl = $("#exMode"), titleEl = $("#exTitle"), vid = $("#exVideo"); if (!tabs || !vid) return;
   /* tab names by treatment code, in the owner's service order */
-  const NAMES = { rct: ["রুট ক্যানেল", "Root Canal"], crown: ["ক্যাপ ও ব্রিজ", "Crown & Bridge"], implant: ["ইমপ্ল্যান্ট", "Implant"], braces: ["ব্রেস", "Braces"], veneer: ["ভিনিয়ার", "Veneers"] };
+  const NAMES = { rct: ["রুট ক্যানেল", "Root Canal"], crown: ["ক্যাপ ও ব্রিজ", "Crown & Bridge"], implant: ["ইমপ্ল্যান্ট", "Implant"], braces: ["ব্রেস", "Braces"], veneer: ["ভিনিয়ার", "Veneers"], goodtoknow: ["জেনে রাখা ভালো", "Good to know"] };
   const btnLabel = v => esc(EN ? (v.button_en || v.button || "Video") : (v.button || "ভিডিও"));
   let groups = [], cur = 0, vi = 0;
   function showVideo(){
@@ -154,7 +154,9 @@ $$("[data-count]").forEach(el => cIO.observe(el));
     $$("button", tabs).forEach((x, k) => { x.classList.toggle("on", k === cur); x.setAttribute("aria-selected", k === cur); });
     modeEl.hidden = g.vids.length < 2;
     modeEl.innerHTML = g.vids.length < 2 ? "" : g.vids.map((x, k) => '<button type="button" data-v="' + k + '" class="' + (k === vi ? "on" : "") + '">' + btnLabel(x) + '</button>').join("");
-    const name = esc(g.name) + (g.vids.length > 1 ? " · " + btnLabel(v) : "");
+    const vt = EN ? (v.title_en || "") : (v.title || "");
+    if (titleEl) { titleEl.hidden = !vt; titleEl.textContent = vt; }
+    const name = vt ? esc(vt) : esc(g.name) + (g.vids.length > 1 ? " · " + btnLabel(v) : "");
     /* HD preview (1280x720) on big screens, smaller on phones; if YouTube has no HD still it sends a 120px placeholder, so fall back */
     const yi = q => "https://i.ytimg.com/vi/" + id + "/" + q + ".jpg";
     vid.innerHTML = '<button type="button" class="ex-yt" aria-label="' + T("ভিডিও চালান", "Play video") + ': ' + name + '"><img src="' + yi("maxresdefault") + '" srcset="' + yi("hqdefault") + ' 480w, ' + yi("sddefault") + ' 640w, ' + yi("maxresdefault") + ' 1280w" sizes="(max-width: 1040px) 100vw, 1000px" alt="" loading="lazy" decoding="async" width="1280" height="720"><span></span></button>';
@@ -172,7 +174,7 @@ $$("[data-count]").forEach(el => cIO.observe(el));
       (d.videos || []).forEach(v => {
         const id = v.show !== false && ytId(v.youtube || ""); if (!id) return;
         if (!byKey[v.key]) { const n = NAMES[v.key]; byKey[v.key] = { name: n ? n[EN ? 1 : 0] : (v.label || v.key), vids: [] }; groups.push(byKey[v.key]); }
-        byKey[v.key].vids.push({ id, button: v.button, button_en: v.button_en });
+        byKey[v.key].vids.push({ id, button: v.button, button_en: v.button_en, title: v.title, title_en: v.title_en });
       });
       const sec = $("#how");
       if (!groups.length) { if (sec) sec.hidden = true; return; }

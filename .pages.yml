@@ -97,6 +97,12 @@ content:
           - name: button_en
             label: Button text (English page)
             type: string
+          - name: title
+            label: ভিডিওর শিরোনাম (ভিডিওর ওপরে দেখাবে, যেমন "দাঁত ফেলে দিলে কী হয়?")
+            type: string
+          - name: title_en
+            label: Video title (English page)
+            type: string
           - name: show
             label: দেখাবে
             type: boolean

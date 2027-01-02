@@ -39,6 +39,14 @@
       "label": "ভিনিয়ার",
       "youtube": "https://www.youtube.com/watch?v=mAQ95sC2m_o",
       "show": true
+    },
+    {
+      "key": "goodtoknow",
+      "label": "জেনে রাখা ভালো",
+      "title": "দাঁত ফেলে দিলে কী হয়?",
+      "title_en": "Consequences of missing teeth",
+      "youtube": "https://www.youtube.com/watch?v=UI22NZlU9oU",
+      "show": true
     }
   ]
 }
